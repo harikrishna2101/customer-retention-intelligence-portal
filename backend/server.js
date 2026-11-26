@@ -67,7 +67,7 @@ const { doubleCsrfProtection, generateCsrfToken } = doubleCsrf({
   getSessionIdentifier: (req) => req.cookies['crip-token'] || 'anonymous',
   cookieName: isProduction ? '__Host-crip.csrf-token' : 'crip.csrf-token',
   cookieOptions: {
-    sameSite: 'lax',
+    sameSite: isProduction ? 'none' : 'lax',
     path: '/',
     secure: isProduction,
     httpOnly: true

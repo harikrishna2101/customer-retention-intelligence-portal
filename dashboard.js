@@ -2,7 +2,7 @@ let customerData = [];
 
 async function getCsrfToken() {
     try {
-        const res = await fetch('/api/csrf-token', { credentials: 'include' });
+        const res = await fetch((typeof BASE_URL !== 'undefined' ? BASE_URL : '') + '/api/csrf-token', { credentials: 'include' });
         const data = await res.json();
         return data.csrfToken || '';
     } catch(e) { return ''; }
@@ -42,14 +42,14 @@ function showSkeletonLoading() {
 
 function loadSocketIO() {
     const script = document.createElement('script');
-    script.src = "/socket.io/socket.io.js";
+    script.src = (typeof BASE_URL !== 'undefined' ? BASE_URL : '') + "/socket.io/socket.io.js";
     script.onload = initRealtimeSockets;
     document.head.appendChild(script);
 }
 
 function initRealtimeSockets() {
     if (typeof io !== 'undefined') {
-        const socket = io();
+        const socket = io((typeof BASE_URL !== 'undefined' && BASE_URL) || undefined, { withCredentials: true });
         socket.on('uploadProgress', (data) => {
             const btn = document.getElementById('upload-btn');
             if (btn) btn.innerHTML = `<i class='bx bx-loader-alt bx-spin'></i> Processing ${data.totalProcessed} records...`;

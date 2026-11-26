@@ -63,7 +63,7 @@
 <body>
     <div id="vanta-bg"></div>
     <script>
-        var BASE_URL = "";
+        var BASE_URL = "https://crip-backend-1gmk.onrender.com";
         async function verifySession() {
             try {
                 const res = await fetch(`${BASE_URL}/api/auth/verify-session`, { method: "GET", credentials: "include" });
@@ -318,7 +318,7 @@
         btn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Saving...";
         btn.disabled = true;
 
-        fetch('/api/grow/save-campaign', {
+        fetch(BASE_URL + '/api/grow/save-campaign', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             credentials: 'include',
@@ -347,7 +347,7 @@
     // Section A: Live AI Emails
     async function loadAIEmails() {
         try {
-            const res = await fetch('/api/grow/campaigns', { credentials: 'include' });
+            const res = await fetch(BASE_URL + '/api/grow/campaigns', { credentials: 'include' });
             const data = await res.json();
             const grid = document.getElementById('aiEmailGrid');
             if(!data.success || data.count === 0) {
@@ -394,7 +394,7 @@
         btn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Sending...';
         btn.disabled = true;
         try {
-            const res = await fetch('/api/grow/send', {
+            const res = await fetch(BASE_URL + '/api/grow/send', {
                 method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include',
                 body: JSON.stringify({ target_id, subject, body, target_email })
             });
@@ -421,7 +421,7 @@
     // Section B: Saved Campaigns
     async function loadSavedCampaigns() {
         try {
-            const res = await fetch('/api/grow/saved-campaigns', { credentials: 'include' });
+            const res = await fetch(BASE_URL + '/api/grow/saved-campaigns', { credentials: 'include' });
             const data = await res.json();
             const list = document.getElementById('campaignList');
             if(!data.success || data.campaigns.length === 0) {
@@ -446,7 +446,7 @@
     async function deleteCampaign(id) {
         if(!confirm('Delete this campaign?')) return;
         try {
-            await fetch('/api/grow/saved-campaigns/' + id, { method: 'DELETE', credentials: 'include' });
+            await fetch(BASE_URL + '/api/grow/saved-campaigns/' + id, { method: 'DELETE', credentials: 'include' });
             loadSavedCampaigns();
         } catch(e) { alert('Failed to delete'); }
     }
@@ -454,7 +454,7 @@
     // Section C: A/B Stats
     async function loadAbStats() {
         try {
-            const res = await fetch('/api/grow/ab-stats', { credentials: 'include' });
+            const res = await fetch(BASE_URL + '/api/grow/ab-stats', { credentials: 'include' });
             const data = await res.json();
             const panel = document.getElementById('abStatsPanel');
             if(!data.success) throw new Error();

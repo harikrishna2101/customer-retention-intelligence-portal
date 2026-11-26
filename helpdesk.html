@@ -57,7 +57,7 @@
 <body>
     <div id="vanta-bg"></div>
     <script>
-        var BASE_URL = "";
+        var BASE_URL = "https://crip-backend-1gmk.onrender.com";
         async function verifySession() {
             try {
                 const res = await fetch(`${BASE_URL}/api/auth/verify-session`, { method: "GET", credentials: "include" });
@@ -192,7 +192,7 @@
         document.getElementById('ticketList').innerHTML = '<p style="text-align:center;color:var(--secondary-text);padding:2rem;"><i class="bx bx-loader-alt bx-spin"></i> Loading tickets from dataset…</p>';
         try {
             // Fetch ALL customers (sorted by risk desc) to build ticket list
-            const res = await fetch('/api/data/customers?limit=10000', { credentials: 'include' });
+            const res = await fetch(BASE_URL + '/api/data/customers?limit=10000', { credentials: 'include' });
             if (!res.ok) throw new Error('API ' + res.status);
             const data = await res.json();
             if (!data.success) throw new Error(data.message);
@@ -340,8 +340,8 @@
         document.getElementById('ticketList').innerHTML = '<p style="text-align:center;color:var(--secondary-text);padding:2rem;"><i class="bx bx-loader-alt bx-spin"></i> Loading support tickets...</p>';
         try {
             const [ticketRes, customerRes] = await Promise.all([
-                fetch('/api/data/tickets', { credentials: 'include' }),
-                fetch('/api/data/customers?limit=500', { credentials: 'include' })
+                fetch(BASE_URL + '/api/data/tickets', { credentials: 'include' }),
+                fetch(BASE_URL + '/api/data/customers?limit=500', { credentials: 'include' })
             ]);
             const ticketData = await ticketRes.json();
             const customerData = await customerRes.json();
@@ -365,7 +365,7 @@
         if (!t || t.status === 'Resolved' || t.status === 'Closed') return;
         if (!t.persisted) {
             try {
-                const res = await fetch('/api/data/tickets', {
+                const res = await fetch(BASE_URL + '/api/data/tickets', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     credentials: 'include',
@@ -385,7 +385,7 @@
             return;
         }
         try {
-            const res = await fetch('/api/data/tickets/' + encodeURIComponent(id), {
+            const res = await fetch(BASE_URL + '/api/data/tickets/' + encodeURIComponent(id), {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
@@ -402,7 +402,7 @@
         const cust = document.getElementById('ntCustomer').value.trim();
         if (!cust) { alert('Please enter a customer name.'); return; }
         try {
-            const res = await fetch('/api/data/tickets', {
+            const res = await fetch(BASE_URL + '/api/data/tickets', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',

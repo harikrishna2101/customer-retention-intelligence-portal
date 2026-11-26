@@ -45,7 +45,7 @@
 <body>
     <div id="vanta-bg"></div>
     <script>
-        var BASE_URL = "";
+        var BASE_URL = "https://crip-backend-1gmk.onrender.com";
         async function verifySession() {
             try {
                 const res = await fetch(`${BASE_URL}/api/auth/verify-session`, { method: "GET", credentials: "include" });
@@ -106,7 +106,7 @@
         document.getElementById('custContainer').innerHTML = '<p style="color:var(--secondary-text);padding:2rem;"><i class="bx bx-loader-alt bx-spin"></i> Loading profile…</p>';
 
         try {
-            const res = await fetch('/api/data/customers?customerID=' + encodeURIComponent(cid), { credentials: 'include' });
+            const res = await fetch(BASE_URL + '/api/data/customers?customerID=' + encodeURIComponent(cid), { credentials: 'include' });
             if (!res.ok) throw new Error('API ' + res.status);
             const data = await res.json();
             if (!data.success || !data.customers.length) throw new Error('not_found');
@@ -126,7 +126,7 @@
         btn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Preparing...";
         btn.disabled = true;
         try {
-            const draftRes = await fetch('/api/grow/email/' + encodeURIComponent(currentCustomer._id), { credentials: 'include' });
+            const draftRes = await fetch(BASE_URL + '/api/grow/email/' + encodeURIComponent(currentCustomer._id), { credentials: 'include' });
             const draft = await draftRes.json();
             if (!draft.success) throw new Error(draft.message || 'draft failed');
             if (!draft.recipient_email) {
@@ -134,7 +134,7 @@
                 alert('No email field exists for this customer. Use Campaigns page or Grow Corner to copy the AI draft.');
                 return;
             }
-            const sendRes = await fetch('/api/grow/send', {
+            const sendRes = await fetch(BASE_URL + '/api/grow/send', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
@@ -160,7 +160,7 @@
         btn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Creating...";
         btn.disabled = true;
         try {
-            const res = await fetch('/api/data/tickets', {
+            const res = await fetch(BASE_URL + '/api/data/tickets', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',

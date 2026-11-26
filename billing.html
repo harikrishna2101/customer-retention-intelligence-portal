@@ -54,7 +54,7 @@
 <body>
     <div id="vanta-bg"></div>
     <script>
-        var BASE_URL = "";
+        var BASE_URL = "https://crip-backend-1gmk.onrender.com";
         async function verifySession() {
             try {
                 const res = await fetch(`${BASE_URL}/api/auth/verify-session`, { method: "GET", credentials: "include" });
@@ -248,7 +248,7 @@
     async function loadBilling() {
         document.getElementById('subBody').innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--secondary-text);"><i class="bx bx-loader-alt bx-spin"></i> Loading…</td></tr>';
         try {
-            const res = await fetch('/api/data/customers?limit=10000', { credentials: 'include' });
+            const res = await fetch(BASE_URL + '/api/data/customers?limit=10000', { credentials: 'include' });
             if (!res.ok) throw new Error('API ' + res.status);
             const data = await res.json();
             if (!data.success) throw new Error(data.message);
@@ -305,7 +305,7 @@
         btn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Sending';
         btn.disabled = true;
         try {
-            const res = await fetch('/api/grow/send', {
+            const res = await fetch(BASE_URL + '/api/grow/send', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',

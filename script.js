@@ -1,4 +1,4 @@
-var BASE_URL = "";
+var BASE_URL = "https://crip-backend-1gmk.onrender.com";
 
 // Fetch CSRF token from backend before any mutating request
 async function getCsrfToken() {

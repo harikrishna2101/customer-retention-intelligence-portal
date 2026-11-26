@@ -6,7 +6,7 @@ const Customer = require('../models/Customer');
 const Campaign = require('../models/Campaign');
 const Activity = require('../models/Activity');
 const { GoogleGenAI } = require('@google/genai');
-const nodemailer = require('nodemailer');
+const { sendEmail } = require('../utils/mailer');
 const fs = require('fs');
 const { finished } = require('stream/promises');
 const path = require('path');
@@ -286,22 +286,12 @@ router.post('/send', protect, async (req, res) => {
             return res.status(400).json({ success: false, message: 'No customer email found. Keep this as a draft or add an email column to the dataset.' });
         }
 
-        const transporter = nodemailer.createTransport({
-            service: 'gmail', // Extensible for SendGrid/Mailgun SMTP
-            auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_APP_PASSWORD,
-            },
-        });
-
-        const mailOptions = {
-            from: `"CRIP Growth AI" <${process.env.EMAIL_USER}>`,
+        await sendEmail({
             to: recipient,
             subject: `[DISPATCH] ${subject}`,
             text: body,
-        };
-
-        await transporter.sendMail(mailOptions);
+            fromName: 'CRIP Growth AI'
+        });
         if (target_id) {
             await Customer.findOneAndUpdate(
                 { _id: target_id, uploadedBy: req.user.userId },
